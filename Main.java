@@ -36,5 +36,12 @@ public class Main {
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }
-        
+                // Print all anagram lists (only lists with 2 or more words)
+        System.out.println("Anagram dictionary:");
+        for (String key : anagramDict.keySet()) {
+            ArrayList<String> list = anagramDict.get(key);
+            if (list.size() > 1) {
+                System.out.println(key + " : " + list);
+            }
+        }
 
