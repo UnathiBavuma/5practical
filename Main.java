@@ -25,4 +25,16 @@ public class Main {
                     char[] chars = word.toCharArray();
                     Arrays.sort(chars);
                     String key = new String(chars);  
+                    // Add word to HashMap
+
+                    if (!anagramDict.containsKey(key)) {
+                        anagramDict.put(key, new ArrayList<>());
+                    }
+                    anagramDict.get(key).add(word);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+        
 
