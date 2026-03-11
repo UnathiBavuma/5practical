@@ -44,4 +44,15 @@ public class Main {
                 System.out.println(key + " : " + list);
             }
         }
+        // Optionally, you could write to the LATEX file here
+        try (PrintWriter writer = new PrintWriter("theAnagrams.tex")) {
+            writer.println("\\documentclass{article}");
+            writer.println("\\begin{document}");
+            writer.println("\\section*{Anagram Dictionary}");
+            for (String key : anagramDict.keySet()) {
+                ArrayList<String> list = anagramDict.get(key);
+                if (list.size() > 1) {
+                    writer.println("\\textbf{" + key + "}: " + list + "\\\\");
+                }
+            }
 
