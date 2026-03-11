@@ -14,5 +14,15 @@ public class Main {
             while ((line = br.readLine()) != null) {
                 // Split line into words
                 String[] words = line.split("\\s+");
-     
+
+                 for (String word : words) {
+                    // Clean the word: remove punctuation except apostrophes, lowercase it
+                    word = word.replaceAll("[.,;:_!\\-–]", "").toLowerCase();
+
+                    if (word.isEmpty()) continue;
+
+                    // Generate signature: sort the characters
+                    char[] chars = word.toCharArray();
+                    Arrays.sort(chars);
+                    String key = new String(chars);  
 
