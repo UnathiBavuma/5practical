@@ -55,4 +55,10 @@ public class Main {
                     writer.println("\\textbf{" + key + "}: " + list + "\\\\");
                 }
             }
-
+            writer.println("\\end{document}");
+        } catch (IOException e) {
+            System.err.println("Error writing LATEX file: " + e.getMessage());
+        }
+    }
+}
+            
